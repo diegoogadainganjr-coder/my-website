@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: #00a8e0bf;
+      display: flex;
+      justify-content: space-around;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    .navbar a.active {
+      background-color: white;
+      color: #00a9e0;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .header {
+      background-color: #00a9e0;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .contact-container {
+      padding: 20px;
+    }
+
+    .contact-card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 20px;
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #2e7d32;
+    }
+
+    .contact-card p {
+      font-size: 16px;
+      margin: 6px 0;
+    }
+
+    .contact-card a {
+      color: #00a9e0;
+      text-decoration: none;
+    }
+
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #777;
+      background-color: #e0e0e0;
+    }
+  </style>
+  <script>
+    window.onload = function () {
+      document.querySelector('a[href="contact.html"]').classList.add("active");
+    };
+  </script>
+</head>
+<body>
+
+  <div class="navbar">
+    <a href="index.html">🏠 Home</a>
+    <a href="store.html">🛍️ Store</a>
+    <a href="cart.html">🛒 Cart</a>
+    <a href="contact.html">📞 Contact</a>
+  </div>
+
+  <main>
+    <div class="header">📞 Contact Us</div>
+
+    <div class="contact-container">
+      <div class="contact-card">
+        <h3>Phone Paradise Shop</h3>
+        <p>📱 Mobile: +639858989329</p>
+        <p>📧 Email: digoogadainganjr@phoneparadise.ph</p>
+        <p>🔗 Facebook: <a href="https://www.facebook.com/diegogadainganjr/" target="_blank">facebook.com/diegoogadainganjr</a></p>
+        <p>📍 Address: Basey, Eastern Visayas, Philippines</p>
+        <p>🕒 Hours: Mon–Sat, 9AM–6PM</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Phone Shop, BY: Gadaingan. All rights reserved.
+  </footer>
+
+</body>
+</html>

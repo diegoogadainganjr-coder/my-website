@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: #00a8e0bf;
+      display: flex;
+      justify-content: space-around;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    .navbar a.active {
+      background-color: white;
+      color: #00a9e0;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .header {
+      background-color: #00a9e0;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .store-title {
+      font-size: 24px;
+      margin: 20px;
+      color: #00a9e0;
+      text-align: center;
+    }
+
+    .search-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    #searchInput {
+      width: 80%;
+      max-width: 400px;
+      padding: 10px 14px;
+      font-size: 16px;
+      border: 2px solid #00a9e0;
+      border-radius: 8px;
+    }
+
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 0 20px 40px;
+    }
+
+    .product-card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 180px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .product-card h4 {
+      margin: 10px 0 5px;
+      font-size: 16px;
+      color: #2e7d32;
+    }
+
+    .product-card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .add-button {
+      background-color: #00a9e0;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .add-button:hover {
+      background-color: #007bb5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #777;
+      background-color: #e0e0e0;
+    }
+  </style>
+  <script>
+    function addToCart(itemName) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(itemName);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("🛒 " + itemName + " added to cart!");
+    }
+
+    function filterPhones() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const cards = document.querySelectorAll(".product-card");
+
+      cards.forEach(card => {
+        const name = card.querySelector("h4").textContent.toLowerCase();
+        card.style.display = name.includes(input) ? "block" : "none";
+      });
+    }
+
+    window.onload = function () {
+      document.querySelector('a[href="store.html"]').classList.add("active");
+    };
+  </script>
+</head>
+<body>
+
+  <div class="navbar">
+    <a href="index.html">🏠 Home</a>
+    <a href="store.html">🛍️ Store</a>
+    <a href="cart.html">🛒 Cart</a>
+    <a href="contact.html">📞 Contact</a>
+  </div>
+
+  <main>
+    <div class="header">🛍️ Store</div>
+
+    <div class="store-title">Available Phones</div>
+
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="🔍 Search for a phone..." oninput="filterPhones()" />
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.9XNzsENQfdIYyxPARIhGMwHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Galaxy A54" />
+        <h4>Galaxy A54</h4>
+        <p>₱18,990</p>
+        <button class="add-button" onclick="addToCart('Galaxy A54')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://i.gadgets360cdn.com/products/large/note13redmi-800x800-1695377679.png" alt="Redmi Note 13" />
+        <h4>Redmi Note 13</h4>
+        <p>₱12,499</p>
+        <button class="add-button" onclick="addToCart('Redmi Note 13')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://image01.realme.net/general/20230926/1695720091984dc749b8e08f0463783e202036210fe3f.png" alt="Realme C67" />
+        <h4>Realme C67</h4>
+        <p>₱9,999</p>
+        <button class="add-button" onclick="addToCart('Realme C67')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.0zS7l4CqH1hnOLLZvf-4rAHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Realme 10" />
+        <h4>Realme 10</h4>
+        <p>₱13,499</p>
+        <button class="add-button" onclick="addToCart('Realme 10')">Add to Cart</button>
+      </div>
+       <div class="product-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.SeTaRLO9PmDRAsBtVVFHJAHaE9?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Techno Camon 40pro" />
+      <h4>Techno Camon 40pro</h4>
+      <p>₱12,999<br>6.72" LCD, 64MP Camera</p>
+      <button class="add-button" onclick="addToCart('Techno Camon 40pro')">Add to Cart</button>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Phone Shop, BY: Gadaingan. All rights reserved.
+  </footer>
+
+</body>
+</html>

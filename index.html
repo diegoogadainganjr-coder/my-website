@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phone Paradise</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: #00a8e0bf;
+      display: flex;
+      justify-content: space-around;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    .navbar a.active {
+      background-color: white;
+      color: #00a9e0;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .hero {
+      background-image: url('https://datafloq.com/wp-content/uploads/2023/10/Edge-AI-mobile-speaker.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 80px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 18px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 24px;
+      margin: 40px 0 20px;
+      color: #00a9e0;
+    }
+
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 0 20px 40px;
+    }
+
+    .product-card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 180px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .product-card h4 {
+      margin: 10px 0 5px;
+      font-size: 16px;
+      color: #2e7d32;
+    }
+
+    .product-card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .see-more {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .see-more button {
+      background-color: #00a9e0;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .see-more button:hover {
+      background-color: #007bb5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #777;
+      background-color: #e0e0e0;
+    }
+  </style>
+  <script>
+    window.onload = function () {
+      document.querySelector('a[href="index.html"]').classList.add("active");
+    };
+  </script>
+</head>
+<body>
+
+  <div class="navbar">
+    <a href="index.html">🏠 Home</a>
+    <a href="store.html">🛍️ Store</a>
+    <a href="cart.html">🛒 Cart</a>
+    <a href="contact.html">📞 Contact</a>
+  </div>
+
+  <div class="hero">
+    <h1>Phone Paradise 📱</h1>
+    <p>Shop the latest Android phones and accessories</p>
+  </div>
+
+  <div class="section-title">Featured Phones</div>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.9XNzsENQfdIYyxPARIhGMwHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Galaxy A54" />
+      <h4>Galaxy A54</h4>
+      <p>₱18,990<br>6.4" AMOLED, 50MP Camera</p>
+    </div>
+    <div class="product-card">
+      <img src="https://i.gadgets360cdn.com/products/large/note13redmi-800x800-1695377679.png" alt="Redmi Note 13" />
+      <h4>Redmi Note 13</h4>
+      <p>₱12,499<br>6.6" LCD, 108MP Camera</p>
+    </div>
+    <div class="product-card">
+      <img src="https://image01.realme.net/general/20230926/1695720091984dc749b8e08f0463783e202036210fe3f.png" alt="Realme C67" />
+      <h4>Realme C67</h4>
+      <p>₱9,999<br>6.72" LCD, 64MP Camera</p>
+    </div>
+    <div class="product-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.0zS7l4CqH1hnOLLZvf-4rAHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Realme 10" />
+      <h4>Realme 10</h4>
+      <p>₱11,999<br>6.72" LCD, 108MP Camera</p>
+    </div>
+    <div class="product-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.SeTaRLO9PmDRAsBtVVFHJAHaE9?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Techno Camon 40pro" />
+      <h4>Techno Camon 40pro</h4>
+      <p>₱12,999<br>6.72" LCD, 64MP Camera</p>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Phone Paradise, BY: Gadaingan. All rights reserved.
+  </footer>
+
+</body>
+</html>

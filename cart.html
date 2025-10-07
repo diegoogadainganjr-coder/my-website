@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: #00a8e0bf;
+      display: flex;
+      justify-content: space-around;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    .navbar a.active {
+      background-color: white;
+      color: #00a9e0;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .header {
+      background-color: #00a9e0;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .cart-container {
+      padding: 20px;
+    }
+
+    .cart-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #00a9e0;
+      text-align: center;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 180px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .product-card h4 {
+      margin: 10px 0 5px;
+      font-size: 16px;
+      color: #2e7d32;
+    }
+
+    .product-card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .remove-button {
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .remove-button:hover {
+      background-color: #cc0000;
+    }
+
+    .empty-message {
+      text-align: center;
+      font-size: 16px;
+      color: #777;
+      margin-top: 40px;
+    }
+
+    .total-section {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .purchase-button {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 24px;
+      background-color: #00a9e0;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .purchase-button:hover {
+      background-color: #007bb5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #777;
+      background-color: #e0e0e0;
+    }
+  </style>
+  <script>
+    const prices = {
+      "Galaxy A54": 18990,
+      "Redmi Note 13": 12499,
+      "Realme C67": 9999,
+      "Infinix Zero 30": 13499,
+      "Realme 10": 11999,
+      "Techno Camon 40pro": 9999
+    };
+
+    const images = {
+      "Galaxy A54": "https://tse3.mm.bing.net/th/id/OIP.9XNzsENQfdIYyxPARIhGMwHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "Redmi Note 13": "https://i.gadgets360cdn.com/products/large/note13redmi-800x800-1695377679.png",
+      "Realme C67": "https://image01.realme.net/general/20230926/1695720091984dc749b8e08f0463783e202036210fe3f.png",
+      "Realme 10": "https://tse1.mm.bing.net/th/id/OIP.0zS7l4CqH1hnOLLZvf-4rAHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "Techno Camon 40pro": "https://tse1.mm.bing.net/th/id/OIP.SeTaRLO9PmDRAsBtVVFHJAHaE9?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3"
+    };
+
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const cartList = document.getElementById("cart-list");
+      const emptyMessage = document.getElementById("empty-message");
+      const totalSection = document.getElementById("total-price");
+
+      cartList.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        emptyMessage.style.display = "block";
+        totalSection.textContent = "";
+      } else {
+        emptyMessage.style.display = "none";
+        cart.forEach((item, index) => {
+          const div = document.createElement("div");
+          div.className = "product-card";
+          div.innerHTML = `
+            <img src="${images[item]}" alt="${item}" />
+            <h4>${item}</h4>
+            <p>₱${prices[item].toLocaleString()}</p>
+            <button class="remove-button" onclick="removeItem(${index})">Remove</button>
+          `;
+          cartList.appendChild(div);
+          total += prices[item];
+        });
+        totalSection.textContent = `Total: ₱${total.toLocaleString()}`;
+      }
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    function purchaseCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      if (cart.length === 0) {
+        alert("🛒 Your cart is empty.");
+      } else {
+        alert("✅ Purchase successful! Thank you for shopping.");
+        localStorage.removeItem("cart");
+        loadCart();
+      }
+    }
+
+    window.onload = function () {
+      loadCart();
+      document.querySelector('a[href="cart.html"]').classList.add("active");
+    };
+  </script>
+</head>
+<body>
+
+  <div class="navbar">
+    <a href="index.html">🏠 Home</a>
+    <a href="store.html">🛍️ Store</a>
+    <a href="cart.html">🛒 Cart</a>
+    <a href="contact.html">📞 Contact</a>
+  </div>
+
+  <main>
+    <div class="header">🛒 Your Cart</div>
+
+    <div class="cart-container">
+      <div class="cart-title">Items You've Added</div>
+      <div id="cart-list" class="cart-list"></div>
+      <div id="empty-message" class="empty-message">Your cart is currently empty.</div>
+      <div id="total-price" class="total-section"></div>
+      <button class="purchase-button" onclick="purchaseCart()">Purchase</button>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Phone Shop, BY: Gadaingan. All rights reserved.
+  </footer>
+
+</body>
+</html>
